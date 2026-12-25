@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07101d">
+  <meta name="description" content="Malé vánoční dobrodružství pro Lindi.">
+  <title>Vánoční překvapení pro Lindi</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="aurora aurora-one"></div><div class="aurora aurora-two"></div>
+    <div class="grain"></div>
+  </div>
+  <main id="app" class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">✦</div>
+      <button id="title-secret" class="brand-title" type="button" aria-label="Vánoční překvapení">malé vánoční překvapení</button>
+      <span class="topbar-label">pro Lindi</span>
+    </header>
+
+    <section id="scene-intro" class="scene intro-scene active" aria-label="Vánoční vesnička">
+      <div class="sky">
+        <div class="moon"><span></span></div>
+        <div id="stars" class="stars"></div>
+        <div id="shooting-stars"></div>
+        <div class="snow-layer snow-a"></div><div class="snow-layer snow-b"></div>
+      </div>
+      <div class="intro-copy">
+        <p class="eyebrow">jedna malá zimní pohádka</p>
+        <h1>Vánoční noc<br><em>pro Lindi</em></h1>
+        <p class="intro-hint">Rozhlédni se po vesničce. Některá okénka čekají na tvůj dotek.</p>
+      </div>
+      <div class="village" aria-label="Zasněžená vesnička">
+        <div class="far-hills"></div>
+        <div class="houses">
+          <button class="house house-left" aria-label="Rozsvítit okna levého domku"><span class="roof"></span><span class="chimney"></span><span class="wall"><i class="window w1"></i><i class="window w2"></i><i class="door"></i></span></button>
+          <button class="house house-mid" aria-label="Rozsvítit okna prostředního domku"><span class="roof"></span><span class="chimney"></span><span class="wall"><i class="window w1"></i><i class="window w2"></i><i class="door"></i></span></button>
+          <button class="house house-right" aria-label="Rozsvítit okna pravého domku"><span class="roof"></span><span class="chimney"></span><span class="wall"><i class="window w1"></i><i class="window w2"></i><i class="door"></i></span></button>
+        </div>
+        <div class="lamp lamp-left"><i></i><b></b></div><div class="lamp lamp-right"><i></i><b></b></div>
+        <div id="tree" class="christmas-tree" aria-label="Vánoční stromeček">
+          <div class="tree-star">✦</div><div class="tree-top"></div><div class="tree-mid"></div><div class="tree-low"></div>
+          <div class="tree-trunk"></div><div class="tree-garland"></div>
+          <div class="ornaments"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="snow-ground"></div>
+      </div>
+      <div class="intro-bottom">
+        <span id="intro-status">Vesnička se pomalu probouzí…</span>
+        <button id="skip-intro" class="text-button">Přeskočit animaci <span>→</span></button>
+      </div>
+    </section>
+
+    <section id="scene-wish" class="scene wish-scene" aria-label="Vánoční přání">
+      <div class="wish-stars"></div>
+      <div class="wish-content">
+        <div class="wish-ornament">✧</div>
+        <p class="eyebrow">s láskou a malým překvapením</p>
+        <h2>Veselé Vánoce,<br><em>Lindi</em></h2>
+        <p class="wish-subtitle">Ať je dnešní den plný kouzel, radosti a krásných okamžiků.</p>
+        <button id="continue-btn" class="primary-button delayed">Pokračovat <span>→</span></button>
+      </div>
+    </section>
+
+    <section id="scene-tasks" class="scene content-scene" aria-label="Vánoční úkoly">
+      <div class="section-heading">
+        <p class="eyebrow">malá vánoční výprava</p>
+        <h2>Tři malé úkoly</h2>
+        <p>Každý splněný úkol tě přiblíží k poslednímu překvapení.</p>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Tvůj postup</span><strong id="progress-text">0 ze 3</strong></div>
+        <div class="progress-track"><div id="progress-fill"></div></div>
+      </div>
+      <div id="task-list" class="task-list"></div>
+      <div id="final-unlock-note" class="unlock-note">Poslední překvapení se odemkne po splnění všech tří úkolů. ✨</div>
+      <button id="to-final-task" class="primary-button full-width" hidden>Otevřít poslední úkol <span>→</span></button>
+    </section>
+
+    <section id="scene-final-task" class="scene content-scene" aria-label="Poslední úkol">
+      <button class="back-button" id="back-to-tasks">← Zpět k úkolům</button>
+      <div class="section-heading">
+        <p class="eyebrow">už jen krůček</p>
+        <h2>Teď už se potkáme</h2>
+        <p>Všechna tajemství jsou odhalena. Tady jsou podrobnosti našeho setkání.</p>
+      </div>
+      <article class="meet-card">
+        <div class="meet-icon">❄</div>
+        <p class="eyebrow">čas našeho setkání</p>
+        <h3 id="meet-time">Doplní se po nastavení</h3>
+        <p id="meet-note" class="meet-note">Čeká tě malé překvapení.</p>
+      </article>
+      <div class="map-actions">
+        <a id="map-google" class="primary-button full-width" target="_blank" rel="noopener">Otevřít trasu v Google Maps ↗</a>
+        <a id="map-seznam" class="secondary-button full-width" target="_blank" rel="noopener">Otevřít trasu v Mapy.cz ↗</a>
+      </div>
+      <div class="coordinates-card">
+        <div><p class="eyebrow">kdyby navigace zlobila</p><strong id="coordinates">Souřadnice zatím nejsou nastavené</strong></div>
+        <button id="copy-coordinates" class="copy-button" type="button">Kopírovat souřadnice</button>
+        <textarea id="copy-fallback" class="copy-fallback" aria-label="Souřadnice pro ruční zkopírování" readonly hidden></textarea>
+      </div>
+      <button id="arrived-btn" class="primary-button full-width arrived-button">Jsem na místě <span>♥</span></button>
+    </section>
+
+    <section id="scene-finale" class="scene finale-scene" aria-label="Vánoční finále">
+      <canvas id="fireworks" aria-hidden="true"></canvas>
+      <div class="finale-content">
+        <div class="finale-sparkle">✧</div>
+        <p class="eyebrow">a teď už jen radost</p>
+        <h2>Gratuluju!</h2>
+        <p class="love-line">Mám tě rád.</p>
+        <div class="finale-divider"><span>✦</span></div>
+        <p id="finale-note">Těším se, až se uvidíme. Čeká na tebe dárek a jedno velké objetí.</p>
+        <button id="restart-btn" class="text-button">Prohlédnout si to znovu ↻</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="settings-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <section class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <button class="modal-close" data-close aria-label="Zavřít">×</button>
+      <p class="eyebrow">jen pro organizátora</p><h2 id="settings-title">Nastavení překvapení</h2>
+      <p class="settings-warning">Změny zde se ukládají jen do tohoto zařízení. Pro telefon Lindi uprav CONFIG v app.js a znovu publikuj, případně použij sdílecí URL.</p>
+      <div class="settings-grid">
+        <label>Čas setkání<input id="setting-time" type="text" placeholder="např. 26. 12. 2026 v 15:30"></label>
+        <label>Poskytovatel map<select id="setting-map"><option value="google">Google Maps</option><option value="mapy">Mapy.cz</option></select></label>
+        <label>Souřadnice cíle<input id="setting-coords" type="text" placeholder="50.0755, 14.4378"></label>
+        <label>Text poznámky<input id="setting-note" type="text"></label>
+        <label>Kód úkolu 1<input id="setting-code-0" type="text"></label>
+        <label>Kód úkolu 2<input id="setting-code-1" type="text"></label>
+        <label>Kód úkolu 3<input id="setting-code-2" type="text"></label>
+        <label>PIN nastavení (volitelný)<input id="setting-pin" type="password" placeholder="prázdné = bez PINu"></label>
+      </div>
+      <div class="settings-actions">
+        <button id="save-settings" class="primary-button">Uložit nastavení</button>
+        <button id="export-settings" class="secondary-button">Export JSON</button>
+        <label class="import-button">Import JSON<input id="import-settings" type="file" accept="application/json"></label>
+        <button id="reset-progress" class="danger-button">Resetovat postup</button>
+        <button id="test-unlock" class="secondary-button">Test: odemknout finále</button>
+      </div>
+      <p id="settings-feedback" class="settings-feedback" role="status"></p>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
