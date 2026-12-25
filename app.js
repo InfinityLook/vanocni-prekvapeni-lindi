@@ -4,11 +4,11 @@
    Kódy jsou v klientské aplikaci: nejde o bezpečné tajemství.
    ============================================================ */
 const CONFIG = {
-  title: "Vánoční překvapení pro Lindi",
+  title: "Vánoční překvapení pro Lindu",
   tasks: [
-    { title: "Jedna krásná vzpomínka", description: "Napiš na papír jednu krásnou vzpomínku na Vánoce, schovej ji do obálky a vyměň ji u paní Luky za první kód.", code: "DOPLN_KOD_1" },
-    { title: "Originální vánoční fotka", description: "Udělej originální vánoční fotku. Po kontrole u paní Luky získáš druhý kód.", code: "DOPLN_KOD_2" },
-    { title: "Vánoční obrázek", description: "Namaluj Vánoce a svůj obrázek vyměň u paní Luky za třetí kód.", code: "DOPLN_KOD_3" }
+    { title: "Jedna krásná vzpomínka", description: "Napiš na papír jednu krásnou vzpomínku na Vánoce, schovej ji do obálky a vyměň ji u paní Luky za první kód.", code: "vzpominka07" },
+    { title: "Originální vánoční fotka", description: "Udělej originální vánoční fotku. Po kontrole u paní Luky získáš druhý kód.", code: "krasnajsi" },
+    { title: "Vánoční obrázek", description: "Namaluj Vánoce a svůj obrázek vyměň u paní Luky za třetí kód.", code: "obrazekodlindi" }
   ],
   meetingTime: "DOPLŇ PŘESNÝ ČAS SETKÁNÍ",
   meetingNote: "Užij si cestu. Čeká tě malé překvapení.",
